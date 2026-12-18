@@ -63,7 +63,7 @@ def test_short_shift_is_full_not_closed():
 # ---------------------------------------------------------------- OpenStreetMap
 
 
-def fake_osm_fetch(url, params=None, data=None, headers=None):
+def fake_osm_fetch(url, params=None, data=None, headers=None, **kwargs):
     if "nominatim" in url:
         return [{"lat": "41.79", "lon": "-87.59", "display_name": "Hyde Park, Chicago"}]
     assert "around:1500,41.79,-87.59" in data["data"]
