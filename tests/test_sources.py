@@ -182,3 +182,56 @@ def test_google_env_can_lower_but_not_raise_caps(monkeypatch, tmp_path):
     assert (led.daily_cap, led.monthly_cap) == (25, 900)
     monkeypatch.setenv("GOOGLE_DAILY_CAP", "5")
     assert google_places.Ledger(tmp_path / "u.json").daily_cap == 5
+
+
+def _http_error(code):
+    import urllib.error
+
+    return urllib.error.HTTPError("https://x", code, "err", {}, None)
+
+
+def test_overpass_falls_back_to_next_server():
+    tried = []
+
+    def fetch(url, **k):
+        tried.append(url)
+        if len(tried) == 1:
+            raise _http_error(502)
+        if len(tried) == 2:
+            return {"elements": [], "remark": "runtime error: Query timed out"}
+        return {"elements": [{"type": "node", "id": 1, "tags": {"name": "Ok"}}]}
+
+    data = osm.fetch_overpass("q", fetch, urls=("https://a/api", "https://b/api", "https://c/api"))
+    assert data["elements"][0]["tags"]["name"] == "Ok" and len(tried) == 3
+
+
+def test_overpass_all_busy_gives_clear_error():
+    def fetch(url, **k):
+        raise _http_error(504)
+
+    with pytest.raises(osm.OSMUnavailable, match="busy"):
+        osm.fetch_overpass("q", fetch, urls=("https://a/api", "https://b/api"))
+
+
+def test_overpass_does_not_retry_bad_requests():
+    calls = []
+
+    def fetch(url, **k):
+        calls.append(url)
+        raise _http_error(400)
+
+    with pytest.raises(Exception):
+        osm.fetch_overpass("q", fetch, urls=("https://a/api", "https://b/api"))
+    assert len(calls) == 1
+
+
+def test_geocode_retries_once():
+    calls = []
+
+    def fetch(url, **k):
+        calls.append(url)
+        if len(calls) == 1:
+            raise _http_error(502)
+        return [{"lat": "1", "lon": "2", "display_name": "X"}]
+
+    assert osm.geocode("x", fetch, retry_wait=0)[:2] == (1.0, 2.0)

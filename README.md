@@ -68,7 +68,7 @@ git clone https://github.com/mattpramos/dinner-agent.git
 cd dinner-agent
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest                      # 72 tests, no keys or network needed
+pytest                      # 76 tests, no keys or network needed
 ```
 
 **Easiest: open the search page (free, no API key):**

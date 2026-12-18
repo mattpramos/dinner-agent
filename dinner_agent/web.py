@@ -60,7 +60,7 @@ def run_search(payload: dict, *, today: dt.date | None = None, loader=get_restau
         restaurants = _restaurants(source, area, loader)
     except (KeyError, TypeError) as e:
         return {"error": f"Missing or invalid field: {e}"}
-    except (ValueError, LookupError, RuntimeError) as e:
+    except (ValueError, LookupError, RuntimeError) as e:  # includes "all OSM servers busy"
         return {"error": str(e)}
     except OSError as e:
         return {"error": f"Couldn't reach OpenStreetMap ({e}). Try again in a minute, or use the sample data."}
@@ -223,7 +223,7 @@ PAGE = r"""<!DOCTYPE html>
     body.source = f.source.value; body.start = start;
     const btn = document.getElementById('go');
     btn.disabled = true;
-    statusEl.className = ''; statusEl.textContent = f.source.value === 'osm' ? 'Searching OpenStreetMap… this can take up to 30 seconds.' : 'Searching…';
+    statusEl.className = ''; statusEl.textContent = f.source.value === 'osm' ? 'Searching OpenStreetMap… this can take up to a minute.' : 'Searching…';
     if (start === 0) { results.replaceChildren(); foot.textContent = ''; }
     more.replaceChildren();
     try {
