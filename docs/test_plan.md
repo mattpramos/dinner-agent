@@ -2,7 +2,7 @@
 
 ## Automated (`pytest`)
 
-65 tests run in CI with no keys or network. The rules engine, guardrails, OpenStreetMap and Google parsing, cost caps and the chat loop all run against fakes.
+72 tests run in CI with no keys or network. The rules engine, guardrails, OpenStreetMap and Google parsing, cost caps and the chat loop all run against fakes.
 
 | File | Covers |
 |---|---|

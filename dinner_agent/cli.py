@@ -99,6 +99,17 @@ def cmd_chat(a: argparse.Namespace) -> int:
             print(f"\nAgent: {reply}\n")
 
 
+def cmd_web(a: argparse.Namespace) -> int:
+    from .web import serve
+
+    try:
+        serve(port=a.port, open_browser=not a.no_browser)
+    except OSError as e:
+        print(f"Error: couldn't start on port {a.port} ({e}). Try: dinner-agent web --port 8766", file=sys.stderr)
+        return 2
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     _load_env()
     p = argparse.ArgumentParser(prog="dinner-agent", description="Pick a group dinner and simulate booking it.")
@@ -122,6 +133,11 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--simulate-declined-card", action="store_true")
     _add_source_args(c)
     c.set_defaults(func=cmd_chat)
+
+    w = sub.add_parser("web", help="Open a simple search page in your browser (free, no API key)")
+    w.add_argument("--port", type=int, default=8765)
+    w.add_argument("--no-browser", action="store_true", help="Don't open the browser automatically")
+    w.set_defaults(func=cmd_web)
 
     a = p.parse_args(argv)
     return a.func(a)

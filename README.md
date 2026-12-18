@@ -68,10 +68,18 @@ git clone https://github.com/mattpramos/dinner-agent.git
 cd dinner-agent
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
-pytest                      # 65 tests, no keys or network needed
+pytest                      # 72 tests, no keys or network needed
 ```
 
-**Rank restaurants (no API key needed):**
+**Easiest: open the search page (free, no API key):**
+
+```bash
+dinner-agent web
+```
+
+Your browser opens a page with a short form (area, date, time, people, cuisines, budget). Results use live OpenStreetMap data by default, or switch to the sample restaurants. The page runs only on your computer, never uses Google, and books nothing. Press Ctrl+C in Terminal to stop it.
+
+**Rank restaurants from the command line (no API key needed):**
 
 ```bash
 # Sample data
@@ -101,7 +109,8 @@ dinner_agent/
   booking.py        simulated booking, deposit, invite and their guardrails
   agent.py          Claude tool-use loop
   render.py         v7 list format (text and JSON)
-  cli.py            `dinner-agent search` / `dinner-agent chat`
+  cli.py            `dinner-agent web` / `search` / `chat`
+  web.py            local search page (standard library only)
   sources/          sample CSV, OpenStreetMap, Google Places (opt-in)
 prompts/
   agent_system_prompt.md               prompt for the tool-using agent
