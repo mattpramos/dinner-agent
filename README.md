@@ -1,12 +1,21 @@
 # Dinner Agent
 
-**Pick a restaurant for a group, and simulate booking it, in one conversation.**
+**Pick a restaurant that fits the whole group, from a simple page in your browser.**
 
-The organizer tells the agent the party size, date, time, cuisines, budget and invitees. It ranks restaurants by how well each one fits, lists the best matches with honest fit notes, and walks through a simulated booking, deposit and calendar invite. A human approves every step that would cost money or commit the group.
+Enter the area, date, time, party size, cuisines and budget. Dinner Agent ranks nearby restaurants by how well each one fits, with honest notes on what matches and what doesn't. It's free: live data comes from OpenStreetMap, with no account or API key.
+
+```bash
+pip install -e .
+dinner-agent web      # opens the search page in your browser
+```
+
+![The Dinner Agent search page showing ranked restaurants](docs/screenshot.png)
+
+The page runs on your own computer; it isn't a hosted website. There's also a command-line search and an optional Claude-powered chat agent that walks through a simulated booking, deposit and calendar invite, where a human approves every step that would cost money or commit the group.
 
 Built for the AI Integration Program (Table 10).
 
-<!-- Add a demo GIF here: docs/demo.gif -->
+The same ranking from the command line:
 
 ```
 $ dinner-agent search --party 5 --date 2030-01-18 --time 19:00 --cuisine Italian --cuisine Thai --budget 30
